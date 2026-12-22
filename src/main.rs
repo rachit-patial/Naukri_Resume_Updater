@@ -3,6 +3,8 @@ use std::path::Path;
 use std::time::Duration;
 use thirtyfour::prelude::*;
 
+const SCREENSHOT_DIR: &str="/app/screenshot/";
+
 #[tokio::main]
 async fn main() -> WebDriverResult<()> {
     dotenvy::dotenv().ok();
@@ -33,7 +35,7 @@ async fn main() -> WebDriverResult<()> {
     eprintln!("Title: {}", driver.title().await?);
     driver
         .screenshot(std::path::Path::new(
-            "/home/ichigo/Soul/Naukri/newkri/naukri_login.png",
+            "{SCREENSHOT_DIR}/naukri_login.png",
         ))
         .await?;
 
@@ -96,7 +98,7 @@ async fn main() -> WebDriverResult<()> {
     if !logged_in {
         driver
             .screenshot(Path::new(
-                "/home/ichigo/Soul/Naukri/newkri/naukri_login_page.png",
+                "{SCREENSHOT_DIR}/naukri_login_page.png",
             ))
             .await?;
         //panic!("still on login page after clicking submit - check the image");
